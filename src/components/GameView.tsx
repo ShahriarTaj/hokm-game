@@ -2,6 +2,7 @@
 import type { Card, ClientGameState, Suit, SeatIndex } from '@/types/game';
 import PlayingCard from './PlayingCard';
 import TrumpSelector from './TrumpSelector';
+import { RulesButton } from './RulesModal';
 import { getValidCards } from '@/lib/game/validators';
 
 interface Props {
@@ -57,7 +58,10 @@ export default function GameView({ state, onPlayCard, onSelectTrump, onNextRound
     <div className="min-h-screen flex flex-col" style={{ fontFamily: 'Georgia, serif' }}>
       {/* Header bar */}
       <div className="flex items-center justify-between px-6 py-3 bg-black/50 border-b border-green-900/50">
-        <h1 className="text-yellow-400 font-bold text-xl">♠ HOKM ♥</h1>
+        <div className="flex items-center gap-3">
+          <h1 className="text-yellow-400 font-bold text-xl">♠ HOKM ♥</h1>
+          <RulesButton className="text-green-600 hover:text-green-400 text-xs underline underline-offset-2 transition-colors" />
+        </div>
         <div className="flex items-center gap-6">
           {round?.trumpSuit && (
             <div className="flex items-center gap-2 bg-black/40 px-3 py-1.5 rounded-lg border border-yellow-600/40">

@@ -1,6 +1,7 @@
 'use client';
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
+import { RulesButton } from './RulesModal';
 
 export default function HomeClient() {
   const router = useRouter();
@@ -106,8 +107,9 @@ export default function HomeClient() {
         {error && <p className="mt-4 text-red-400 text-sm text-center">{error}</p>}
       </div>
 
-      <div className="mt-8 text-green-700 text-xs text-center max-w-sm">
-        <p>Create a game and share the room code with 3 friends. The game starts automatically when all 4 players join.</p>
+      <div className="mt-6 flex flex-col items-center gap-3 text-center max-w-sm">
+        <RulesButton />
+        <p className="text-green-700 text-xs">Create a game and share the room code with 3 friends. The game starts automatically when all 4 players join.</p>
       </div>
     </div>
   );

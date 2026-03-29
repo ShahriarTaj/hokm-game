@@ -1,6 +1,7 @@
 'use client';
 import { useState } from 'react';
 import type { ClientGameState } from '@/types/game';
+import { RulesButton } from './RulesModal';
 
 interface Props { state: ClientGameState; }
 
@@ -82,6 +83,9 @@ export default function LobbyView({ state }: Props) {
         <p className="text-center text-green-600 text-sm mt-6">
           {4 - state.players.length} more player{4 - state.players.length !== 1 ? 's' : ''} needed
         </p>
+        <div className="text-center mt-3">
+          <RulesButton />
+        </div>
       </div>
     </div>
   );
