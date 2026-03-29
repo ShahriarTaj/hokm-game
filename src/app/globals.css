@@ -1,0 +1,101 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --card-width: 4rem;
+  --card-height: 6rem;
+}
+
+body {
+  background-color: #1a2e1a;
+  color: white;
+  font-family: 'Georgia', serif;
+}
+
+.card-face {
+  background: white;
+  border-radius: 0.5rem;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.4);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  cursor: pointer;
+  border: 1px solid #e5e7eb;
+  width: var(--card-width);
+  height: var(--card-height);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0.2rem 0.3rem;
+  user-select: none;
+}
+
+.card-face.playable:hover {
+  transform: translateY(-8px) scale(1.05);
+  box-shadow: 0 0 0 3px #fbbf24, 0 8px 15px rgba(0,0,0,0.5);
+}
+
+.card-face.not-my-turn {
+  cursor: default;
+  opacity: 0.9;
+}
+
+.card-face.invalid {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.card-face.invalid:hover {
+  transform: none;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.4);
+}
+
+.card-back {
+  background: linear-gradient(135deg, #1e40af 0%, #1e3a8a 50%, #1d4ed8 100%);
+  border-radius: 0.5rem;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.4);
+  width: var(--card-width);
+  height: var(--card-height);
+  border: 2px solid #3b82f6;
+  position: relative;
+  overflow: hidden;
+}
+
+.card-back::after {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 4px;
+  background: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 4px,
+    rgba(255,255,255,0.05) 4px,
+    rgba(255,255,255,0.05) 8px
+  );
+}
+
+.suit-red { color: #dc2626; }
+.suit-black { color: #1f2937; }
+
+.felt-table {
+  background: radial-gradient(ellipse at center, #2d5a27 0%, #1e3d1a 70%, #152e11 100%);
+  min-height: 100vh;
+}
+
+.trick-card-slot {
+  width: var(--card-width);
+  height: var(--card-height);
+  border: 2px dashed rgba(255,255,255,0.15);
+  border-radius: 0.5rem;
+}
+
+@keyframes card-play {
+  from { transform: scale(1.2) translateY(-10px); opacity: 0.7; }
+  to { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+.card-played {
+  animation: card-play 0.2s ease-out;
+}
